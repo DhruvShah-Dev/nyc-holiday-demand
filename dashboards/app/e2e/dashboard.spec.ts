@@ -25,7 +25,7 @@ test('verified prospective points and stale dates render on each viewport',async
 });
 
 test('2026 simulation, provenance, filters and initial transfer',async({page},info)=>{
- const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});const navigationStart=Date.now();await page.goto('');await expect(page).toHaveTitle('NYC HolidayPulse');
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});const navigationStart=Date.now();await page.goto('');await page.getByRole('button',{name:'2026 Historical Simulation',exact:true}).click();await expect(page).toHaveTitle('NYC HolidayPulse');
  await expect(page.getByRole('heading',{name:'2026 Historical Simulation'})).toBeVisible();
  await expect(page.getByText('15.25%',{exact:true})).toBeVisible();
  await expect(page.getByText(/No validated 2026 prediction intervals/)).toBeVisible();
@@ -61,12 +61,12 @@ test('2025 views, historical coverage and prospective empty state',async({page},
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);
 });
 
-test('keyboard and context reset',async({page})=>{await page.goto('');await page.keyboard.press('Tab');await expect(page.getByRole('link',{name:'Skip to dashboard content'})).toBeFocused();await page.getByRole('button',{name:'Methodology'}).click();await expect(page.getByRole('dialog',{name:'Methodology'})).toBeVisible();await expect(page.getByRole('button',{name:'Close Methodology'})).toBeFocused();await expect(page.locator('.app')).toHaveAttribute('inert','');await page.keyboard.press('Escape');await expect(page.getByRole('dialog',{name:'Methodology'})).toHaveCount(0);await expect(page.getByRole('button',{name:'Methodology'})).toBeFocused();await page.getByLabel('Information protocol').selectOption('recent_data');await page.getByRole('button',{name:'Prospective Forecasts'}).click();await page.getByRole('button',{name:'2026 Historical Simulation'}).click();await page.getByRole('button',{name:'2025 Forecast Evaluation'}).click();await expect(page.getByLabel('Information protocol')).toHaveValue('publication_aware');await page.getByRole('button',{name:'About Airport taxi WAPE'}).focus();await expect(page.getByRole('tooltip')).toContainText('sum of absolute forecast errors');await expect(page.locator('vite-error-overlay')).toHaveCount(0)});
+test('keyboard and context reset',async({page})=>{await page.goto('');await page.keyboard.press('Tab');await expect(page.getByRole('link',{name:'Skip to dashboard content'})).toBeFocused();await page.getByRole('button',{name:'Methodology'}).click();await expect(page.getByRole('dialog',{name:'Methodology'})).toBeVisible();await expect(page.getByRole('button',{name:'Close Methodology'})).toBeFocused();await expect(page.locator('.app')).toHaveAttribute('inert','');await page.keyboard.press('Escape');await expect(page.getByRole('dialog',{name:'Methodology'})).toHaveCount(0);await expect(page.getByRole('button',{name:'Methodology'})).toBeFocused();await page.getByRole('button',{name:'2026 Historical Simulation',exact:true}).click();await page.getByLabel('Information protocol').selectOption('recent_data');await page.getByRole('button',{name:'Prospective Forecasts'}).click();await page.getByRole('button',{name:'2026 Historical Simulation'}).click();await page.getByRole('button',{name:'2025 Forecast Evaluation'}).click();await expect(page.getByLabel('Information protocol')).toHaveValue('publication_aware');await page.getByRole('button',{name:'About Airport taxi WAPE'}).focus();await expect(page.getByRole('tooltip')).toContainText('sum of absolute forecast errors');await expect(page.locator('vite-error-overlay')).toHaveCount(0)});
 
 test('production refresh and assets under project base',async({page,request})=>{
  const failed:string[]=[];page.on('requestfailed',r=>failed.push(r.url()));
- await page.goto('');await expect(page.getByText('15.25%',{exact:true})).toBeVisible();
- await expect(page.getByText('31 scored dates')).toBeVisible();await page.reload();await expect(page.getByText('15.25%',{exact:true})).toBeVisible();await expect(page.getByText('31 scored dates')).toBeVisible();
+ await page.goto('');await page.getByRole('button',{name:'2026 Historical Simulation',exact:true}).click();await expect(page.getByText('15.25%',{exact:true})).toBeVisible();
+ await expect(page.getByText('31 scored dates')).toBeVisible();await page.reload();await page.getByRole('button',{name:'2026 Historical Simulation',exact:true}).click();await expect(page.getByText('15.25%',{exact:true})).toBeVisible();await expect(page.getByText('31 scored dates')).toBeVisible();
  const assets=await page.locator('script[src],link[rel="stylesheet"]').evaluateAll(nodes=>nodes.map(n=>(n as HTMLScriptElement|HTMLLinkElement).getAttribute('src')||(n as HTMLLinkElement).getAttribute('href')));
  expect(assets.every(path=>path?.startsWith('/nyc-holidaypulse/'))).toBe(true);
  expect((await request.get('data/simulation_2026.json')).ok()).toBe(true);
@@ -75,14 +75,14 @@ test('production refresh and assets under project base',async({page,request})=>{
 
 test('missing simulation group stays readable',async({page})=>{
  await page.route('**/data/simulation_2026.json',async route=>{const response=await route.fetch();const data=await response.json();data.primary=data.primary.filter((r:{protocol:string;family:string})=>!(r.protocol==='recent_data'&&r.family==='airport'));await route.fulfill({response,json:data})});
- await page.goto('');await expect(page.getByText(/Some reporting groups are unavailable/)).toBeVisible();
+ await page.goto('');await page.getByRole('button',{name:'2026 Historical Simulation',exact:true}).click();await expect(page.getByText(/Some reporting groups are unavailable/)).toBeVisible();
  await expect(page.getByText('—',{exact:true}).first()).toBeVisible();
  await expect(page.getByRole('heading',{name:/Selected vs matched baseline/})).toBeVisible();
  await expect(page.locator('body')).not.toContainText('NaN');await expect(page.locator('body')).not.toContainText('Infinity');
 });
 
 test('demand, holiday and error charts stay synchronized',async({page},info)=>{
- const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('');
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('');await page.getByRole('button',{name:'2026 Historical Simulation',exact:true}).click();
  await expect(page.getByText('31 scored dates')).toBeVisible();
  await expect(page.getByRole('img',{name:/Observed and predicted daily recorded yellow-taxi trips for JFK pickups/})).toBeVisible();
  await page.screenshot({path:shot('airport-demand',info.project.name),fullPage:true});
@@ -99,3 +99,5 @@ test('demand, holiday and error charts stay synchronized',async({page},info)=>{
  await expect(page.locator('body')).not.toContainText('NaN');await expect(page.locator('body')).not.toContainText('Infinity');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);
 });
+
+test('understand-the-data landing explains observed demand',async({page})=>{await page.goto('');await expect(page.getByRole('heading',{name:'What does NYC demand actually look like?'})).toBeVisible();await expect(page.getByLabel('Key findings')).toContainText('Busiest weekday');await page.getByLabel('Series').selectOption('mta_611');await expect(page.getByRole('heading',{name:/Times Square · every day of 2025/})).toBeVisible();await page.getByLabel('Holiday',{exact:true}).selectOption('christmas');await expect(page.locator('.cal-week i').first()).toBeVisible()});

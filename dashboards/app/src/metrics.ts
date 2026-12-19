@@ -32,3 +32,13 @@ export function forecastChart(rows:Forecast[]){
    Lower80:one?.lower_80??null,Upper80:one?.upper_80??null,Lower90:one?.lower_90??null,Upper90:one?.upper_90??null});}
  return {points,selectedSeries:ids.size,availableIntervals:points.filter(r=>r.Lower90!==null&&r.Upper90!==null).length,excludedDates};
 }
+
+type Pt={date:string;Actual:number|null;Forecast:number|null;[k:string]:string|number|null};
+/** Trailing mean over `window` calendar days; needs at least `min` observed days, otherwise a gap. Actual and Forecast are averaged only over days where both exist so the two lines stay comparable. */
+export function rollingMean(points:Pt[],window=7,min=4):{date:string;Actual:number|null;Forecast:number|null}[]{
+ return points.map((p,i)=>{const w=points.slice(Math.max(0,i-window+1),i+1).filter(x=>x.Actual!==null&&x.Forecast!==null);
+  return {date:p.date,Actual:w.length>=min?w.reduce((n,x)=>n+x.Actual!,0)/w.length:null,Forecast:w.length>=min?w.reduce((n,x)=>n+x.Forecast!,0)/w.length:null}});
+}
+/** Plain-English reading of a WAPE value (a fraction, e.g. 0.0867). */
+export const missPer100=(wape:number|null,unit:string)=>wape===null?undefined:`Forecasts were off by about ${(wape*100).toFixed(wape<0.1?1:0)} ${unit} for every 100 that actually happened.`;
+export const coverageMeaning=(c:number|null)=>c===null?undefined:`${(c*100).toFixed(0)} of every 100 real outcomes landed inside the forecast range (the target was 90).`;
