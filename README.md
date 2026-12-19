@@ -1,14 +1,14 @@
-# NYC HolidayPulse — Holiday Transportation Demand Forecasting & Intelligence
+# NYC Holiday Demand — Holiday Transportation Demand Forecasting & Intelligence
 
 [![MIT License](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](requirements.txt) [![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](dashboards/app/package.json) [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](dashboards/app/package.json)
 
-**How accurately can public data anticipate NYC holiday transportation demand?** NYC HolidayPulse tracks four airport yellow-taxi trip flows and four estimated subway station-entry series. It now displays one verified, manually issued seven-day point forecast alongside separate historical evaluations. The 2025 issue-feasible Protocol B horizon-7 WAPE was **8.67% for airport trips** and **6.36% for station entries**. The frozen 2026 historical simulation scored **18.82%** and **9.07%** under the same protocol. These are retrospective results for different source populations and demand units; they do not measure the accuracy of the newly issued forecast. Daily issuance is not automated.
+**How accurately can public data anticipate NYC holiday transportation demand?** NYC Holiday Demand tracks four airport yellow-taxi trip flows and four estimated subway station-entry series. It now displays one verified, manually issued seven-day point forecast alongside separate historical evaluations. The 2025 issue-feasible Protocol B horizon-7 WAPE was **8.67% for airport trips** and **6.36% for station entries**. The frozen 2026 historical simulation scored **18.82%** and **9.07%** under the same protocol. These are retrospective results for different source populations and demand units; they do not measure the accuracy of the newly issued forecast. Daily issuance is not automated.
 
-**Explore:** [Public dashboard](https://dhruvshah-dev.github.io/nyc-holidaypulse/) · [Issued public snapshot](https://github.com/DhruvShah-Dev/nyc-holidaypulse/blob/forecast-data/prospective_latest.json) · [Dashboard source](dashboards/app/) · [2026 generalization report](reports/2026_FORECAST_GENERALIZATION.md) · [2025 verified metrics](reports/PORTFOLIO_METRICS.json)
+**Explore:** [Public dashboard](https://dhruvshah-dev.github.io/nyc-holiday-demand/) · [Issued public snapshot](https://github.com/DhruvShah-Dev/nyc-holiday-demand/blob/forecast-data/prospective_latest.json) · [Dashboard source](dashboards/app/) · [2026 generalization report](reports/2026_FORECAST_GENERALIZATION.md) · [2025 verified metrics](reports/PORTFOLIO_METRICS.json)
 
 **Tags:** `transportation-analytics` · `time-series-forecasting` · `holiday-demand` · `nyc-open-data` · `forecast-reliability` · `data-visualization`
 
-![NYC HolidayPulse verified manual issue for JFK yellow-taxi pickups, with seven dated point forecasts and a table of values.](dashboards/screenshots/phase16/after/prospective-issued-desktop.png)
+![NYC Holiday Demand verified manual issue for JFK yellow-taxi pickups, with seven dated point forecasts and a table of values.](dashboards/screenshots/phase16/after/prospective-issued-desktop.png)
 
 <p align="center"><em>Manual issue from December 2, 2026, forecasting December 3–9. This dated screenshot is not evidence of an ongoing daily service.</em></p>
 
@@ -24,7 +24,7 @@
 - On issue-feasible 2025 **horizon-7 Protocol B** forecasts, WAPE was **8.67%** for airport taxi trips (1,460 rows) and **6.36%** for station entries (1,436 rows). The earlier **6.47%** station figure includes 24 issue-infeasible rows. [Verified metric manifest](reports/PORTFOLIO_METRICS.json)
 - Corrected 90% intervals contained 1,277/1,436 airport and 1,276/1,436 station outcomes in that view: **88.93%** and **88.86%** empirical coverage. Nominal coverage is not a guarantee.
 - 2024 validation retained seasonal baselines for all airport series under both protocols; advanced models were chosen for seven station/protocol combinations. The 2025 holdout had been inspected before final model reporting. [Model evaluation](reports/ADVANCED_MODEL_EVALUATION.md)
-- Rockefeller Center's 2025-12-04 Protocol A forecast missed sharply: **24,924 predicted** versus **66,770 observed** entries, outside the 16,764–33,084 corrected interval. [Case study](reports/NYC_HOLIDAYPULSE_CASE_STUDY.md)
+- Rockefeller Center's 2025-12-04 Protocol A forecast missed sharply: **24,924 predicted** versus **66,770 observed** entries, outside the 16,764–33,084 corrected interval. [Case study](reports/NYC_HOLIDAY_DEMAND_CASE_STUDY.md)
 
 ## 2026 historical simulation
 
@@ -80,7 +80,7 @@ Five retrospective React/TypeScript views cover executive results, airport trips
 |---|---|
 | ![2024 validation comparison of seasonal baselines and selected models](reports/portfolio_figures/baseline_champion.png) | ![Rockefeller Center December 2025 forecast miss, showing prediction interval and observed entries](reports/portfolio_figures/rockefeller_forecast_miss.png) |
 
-These figures are generated from the project reporting facts. The [case study](reports/NYC_HOLIDAYPULSE_CASE_STUDY.md) explains their denominators and limitations.
+These figures are generated from the project reporting facts. The [case study](reports/NYC_HOLIDAY_DEMAND_CASE_STUDY.md) explains their denominators and limitations.
 
 ## Reproduce locally
 
@@ -102,7 +102,7 @@ npm run test:e2e
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173/nyc-holidaypulse/`. To reconstruct the prerequisite reporting facts from source, follow the acquisition, feature, baseline, advanced-model, reliability and corrected reporting sequences in [the project plan](PROJECT_PLAN.md), [source validation](data/validation/PHASE2_VALIDATION_SUMMARY.md), [feature protocol](docs/FORECAST_ORIGIN_PROTOCOL.md), [baseline evaluation](reports/BASELINE_FORECAST_EVALUATION.md), [advanced evaluation](reports/ADVANCED_MODEL_EVALUATION.md) and [Phase 8 report](reports/PHASE8_FORECAST_PLANNING.md). The frozen policy JSON files and source manifests identify the intended run. [Reporting model](docs/REPORTING_DATA_MODEL.md) · [release checks](docs/PUBLICATION_READINESS.md)
+Open `http://127.0.0.1:5173/nyc-holiday-demand/`. To reconstruct the prerequisite reporting facts from source, follow the acquisition, feature, baseline, advanced-model, reliability and corrected reporting sequences in [the project plan](PROJECT_PLAN.md), [source validation](data/validation/PHASE2_VALIDATION_SUMMARY.md), [feature protocol](docs/FORECAST_ORIGIN_PROTOCOL.md), [baseline evaluation](reports/BASELINE_FORECAST_EVALUATION.md), [advanced evaluation](reports/ADVANCED_MODEL_EVALUATION.md) and [Phase 8 report](reports/PHASE8_FORECAST_PLANNING.md). The frozen policy JSON files and source manifests identify the intended run. [Reporting model](docs/REPORTING_DATA_MODEL.md) · [release checks](docs/PUBLICATION_READINESS.md)
 
 ## Quality and scope
 

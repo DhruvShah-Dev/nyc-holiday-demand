@@ -1,6 +1,6 @@
 # Data and asset attribution
 
-The root [MIT license](../LICENSE) applies to original NYC HolidayPulse code and accompanying project documentation. It does not relicense source datasets, third-party dependencies, agency names or marks.
+The root [MIT license](../LICENSE) applies to original NYC Holiday Demand code and accompanying project documentation. It does not relicense source datasets, third-party dependencies, agency names or marks.
 
 | Source | Use in this project | Publisher terms |
 |---|---|---|

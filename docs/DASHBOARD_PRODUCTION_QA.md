@@ -1,6 +1,6 @@
 # Dashboard production QA
 
-Environment: Windows, Node 22, Playwright Chromium, Vite production build served by `vite preview` at `http://127.0.0.1:4173/nyc-holidaypulse/`. The Browser plugin was unavailable, so the repository's Playwright suite was used. Tested widths: 1440, 820, and 390 px.
+Environment: Windows, Node 22, Playwright Chromium, Vite production build served by `vite preview` at `http://127.0.0.1:4173/nyc-holiday-demand/`. The Browser plugin was unavailable, so the repository's Playwright suite was used. Tested widths: 1440, 820, and 390 px.
 
 The flow under test was: project-root load → 2026 summary → protocol/family/horizon changes → reset → 2025 views and historical demand → prospective empty state → refresh. The missing-group test intercepted the 2026 JSON response and removed one primary group; the remaining view stayed readable without `NaN` or `Infinity`.
 

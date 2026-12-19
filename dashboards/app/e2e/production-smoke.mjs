@@ -1,6 +1,6 @@
 import {chromium} from '@playwright/test';
 
-const base = process.env.HOLIDAYPULSE_PREVIEW_URL || 'http://127.0.0.1:4180/nyc-holidaypulse/';
+const base = process.env.HOLIDAYPULSE_PREVIEW_URL || 'http://127.0.0.1:4180/nyc-holiday-demand/';
 const browser = await chromium.launch();
 for (const width of [1440, 390]) {
   const page = await browser.newPage({viewport: {width, height: width === 390 ? 844 : 900}});

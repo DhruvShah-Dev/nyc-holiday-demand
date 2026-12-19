@@ -6,7 +6,7 @@ Status: **prepared locally; publication requires owner approval**. Branch `main`
 
 - The 2026 view validates its reporting schema and treats missing or zero-denominator metric groups as unavailable. Remaining valid charts and benchmark rows render.
 - The matched benchmark table is labeled as a fixed all-horizon comparison. It does not respond to the horizon-detail filter.
-- Production browser tests now serve Vite `dist` at `/nyc-holidaypulse/`. Desktop, tablet, mobile, refresh, context navigation, reset, keyboard, and missing-group behavior are covered.
+- Production browser tests now serve Vite `dist` at `/nyc-holiday-demand/`. Desktop, tablet, mobile, refresh, context navigation, reset, keyboard, and missing-group behavior are covered.
 - A read-only CI workflow checks public Python contracts, frontend units, the TypeScript build, the artifact allowlist, and Chromium browser behavior. The separate Pages workflow remains manual.
 - README first screen and Phase 15A.1 screenshots were updated to foreground the historical simulation and its limitations.
 
@@ -14,7 +14,7 @@ Status: **prepared locally; publication requires owner approval**. Branch `main`
 
 See [production QA](DASHBOARD_PRODUCTION_QA.md), [performance](PHASE15B_PERFORMANCE_RESULTS.md), [deployment steps](GITHUB_PAGES_DEPLOYMENT.md), and [validation summary](../data/validation/PHASE15B_VALIDATION_SUMMARY.md). The 2025 metric manifest and 2026 exported WAPE references reconcile; all five Phase 12 frozen hashes and three Phase 13 lineage hashes matched local files. No model or forecast artifact was regenerated.
 
-Files changed: `.github/workflows/dashboard-pages.yml`, `README.md`, `PROJECT_PLAN.md`, `docs/DASHBOARD_FILTER_BEHAVIOR.md`, `reports/NYC_HOLIDAYPULSE_CASE_STUDY.md`, `dashboards/app/package.json`, `dashboards/app/package-lock.json`, `dashboards/app/playwright.config.ts`, `dashboards/app/e2e/dashboard.spec.ts`, `dashboards/app/src/App.tsx`, `dashboards/app/src/Simulation.tsx`, `dashboards/app/src/style.css`, and the refreshed Phase 15A.1 screenshots. Files added: `.github/workflows/ci.yml`, `dashboards/app/e2e/accessibility.spec.ts`, `dashboards/app/src/simulationMetrics.ts`, `dashboards/app/src/simulationMetrics.test.ts`, `tests/test_public_dashboard_contract.py`, `tests/check_dashboard_dist.py`, and the five Phase 15B release/QA/validation documents.
+Files changed: `.github/workflows/dashboard-pages.yml`, `README.md`, `PROJECT_PLAN.md`, `docs/DASHBOARD_FILTER_BEHAVIOR.md`, `reports/NYC_HOLIDAY_DEMAND_CASE_STUDY.md`, `dashboards/app/package.json`, `dashboards/app/package-lock.json`, `dashboards/app/playwright.config.ts`, `dashboards/app/e2e/dashboard.spec.ts`, `dashboards/app/src/App.tsx`, `dashboards/app/src/Simulation.tsx`, `dashboards/app/src/style.css`, and the refreshed Phase 15A.1 screenshots. Files added: `.github/workflows/ci.yml`, `dashboards/app/e2e/accessibility.spec.ts`, `dashboards/app/src/simulationMetrics.ts`, `dashboards/app/src/simulationMetrics.test.ts`, `tests/test_public_dashboard_contract.py`, `tests/check_dashboard_dist.py`, and the five Phase 15B release/QA/validation documents.
 
 ## Remaining gates
 

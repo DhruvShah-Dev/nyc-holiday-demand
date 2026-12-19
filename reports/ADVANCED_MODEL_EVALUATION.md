@@ -1,4 +1,4 @@
-# NYC HolidayPulse — Phase 6 advanced model evaluation
+# NYC Holiday Demand — Phase 6 advanced model evaluation
 
 ## 1. Executive summary
 

@@ -12,7 +12,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "validation" / "source_probe.json"
 S = requests.Session()
-S.headers["User-Agent"] = "NYC-HolidayPulse/phase1-source-audit"
+S.headers["User-Agent"] = "NYC-Holiday-Demand/phase1-source-audit"
 
 
 def get(url, params=None):

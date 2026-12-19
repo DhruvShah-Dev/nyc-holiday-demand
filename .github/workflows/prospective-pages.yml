@@ -65,5 +65,5 @@ jobs:
         run: |
           test -n "$ALERT_WEBHOOK"
           curl --fail --retry 3 --max-time 15 -H 'Content-Type: application/json' \
-            -d "{\"project\":\"NYC HolidayPulse\",\"stage\":\"Pages publication\",\"run_url\":\"$RUN_URL\"}" \
+            -d "{\"project\":\"NYC Holiday Demand\",\"stage\":\"Pages publication\",\"run_url\":\"$RUN_URL\"}" \
             "$ALERT_WEBHOOK"

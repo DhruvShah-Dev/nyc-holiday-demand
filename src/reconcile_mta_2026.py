@@ -20,7 +20,7 @@ def main():
     params={"$select":"date_trunc_ymd(transit_timestamp) as service_date,station_complex_id,sum(ridership) as entries,count(*) as source_rows",
             "$where":where,"$group":"service_date,station_complex_id","$order":"service_date,station_complex_id","$limit":5000}
     r=requests.get("https://data.ny.gov/resource/5wq4-mkjj.json",params=params,timeout=180,
-                   headers={"User-Agent":"NYC-HolidayPulse/Phase11B reconciliation"})
+                   headers={"User-Agent":"NYC-Holiday-Demand/Phase11B reconciliation"})
     r.raise_for_status()
     rows=r.json()
     if len(rows)>=5000:

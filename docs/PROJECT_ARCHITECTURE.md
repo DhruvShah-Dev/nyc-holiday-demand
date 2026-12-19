@@ -1,6 +1,6 @@
 # Implemented architecture
 
-NYC HolidayPulse is a local, reproducible historical analysis with a static browser presentation. No operational API, database server or cloud training service is implemented.
+NYC Holiday Demand is a local, reproducible historical analysis with a static browser presentation. No operational API, database server or cloud training service is implemented.
 
 ```mermaid
 flowchart LR

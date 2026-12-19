@@ -4,7 +4,7 @@ Verified 2026-11-27 18:27:15–18:27:39 UTC (13:27 ET). Evidence, response SHA-2
 
 ## Baseline and source boundaries
 
-The working tree was clean before this audit; HEAD was `cbaed93` (`Publish NYC HolidayPulse portfolio release`). The existing 2022–2025 target artifacts are `data/processed/tlc_airport_daily.parquet` (5,844 directional day keys), `tlc_airport_daily_by_partition.parquet`, and `mta_station_daily.parquet` (5,844 station days). Frozen features and forecast artifacts are local and unmodified. Key baseline SHA-256 values are recorded in [Phase 11A validation](../data/validation/PHASE11A_VALIDATION_SUMMARY.md). The fixed source assumptions are TLC month-end +150 calendar days and MTA service date +28 days for simulated publication-aware features; these are not measured release times. See [`feature_availability_policy.json`](../config/feature_availability_policy.json).
+The working tree was clean before this audit; HEAD was `cbaed93` (`Publish NYC Holiday Demand portfolio release`). The existing 2022–2025 target artifacts are `data/processed/tlc_airport_daily.parquet` (5,844 directional day keys), `tlc_airport_daily_by_partition.parquet`, and `mta_station_daily.parquet` (5,844 station days). Frozen features and forecast artifacts are local and unmodified. Key baseline SHA-256 values are recorded in [Phase 11A validation](../data/validation/PHASE11A_VALIDATION_SUMMARY.md). The fixed source assumptions are TLC month-end +150 calendar days and MTA service date +28 days for simulated publication-aware features; these are not measured release times. See [`feature_availability_policy.json`](../config/feature_availability_policy.json).
 
 ## TLC yellow taxi
 

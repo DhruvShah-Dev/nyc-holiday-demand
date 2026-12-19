@@ -70,7 +70,7 @@ def existing():
 
 def session():
     s = requests.Session()
-    s.headers["User-Agent"] = "NYC-HolidayPulse/Phase11B research capture"
+    s.headers["User-Agent"] = "NYC-Holiday-Demand/Phase11B research capture"
     return s
 
 

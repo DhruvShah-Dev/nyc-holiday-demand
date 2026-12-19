@@ -22,7 +22,7 @@ def main():
     result = {"status": "probe", "attempted_at_utc": iso(now()), "download_requested": args.download,
               "tlc": {}, "mta": {}, "source_urls": [], "errors": []}
     session = requests.Session()
-    session.headers["User-Agent"] = "NYC-HolidayPulse prospective research capture"
+    session.headers["User-Agent"] = "NYC-Holiday-Demand prospective research capture"
     legacy.MANIFEST = legacy.RAW / "tlc_manifest.json"
     existing = legacy.existing().get("tlc", {})
     available = []

@@ -1,4 +1,4 @@
-# NYC HolidayPulse — Phase 5 baseline forecast evaluation
+# NYC Holiday Demand — Phase 5 baseline forecast evaluation
 
 ## 1. Executive summary
 

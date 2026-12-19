@@ -21,7 +21,7 @@ def publish(public_dir: Path, remote: str):
     version = public_dir / "issues" / (snapshot["issuance_id"] + ".json")
     if not version.is_file() or version.read_bytes() != latest.read_bytes():
         raise ValueError("versioned snapshot and latest pointer differ")
-    with tempfile.TemporaryDirectory(prefix="holidaypulse-publish-") as temp:
+    with tempfile.TemporaryDirectory(prefix="holiday-demand-publish-") as temp:
         work = Path(temp) / "data"
         git("clone", "--single-branch", "--branch", "forecast-data", remote, str(work))
         destination = work / "prospective_latest.json"

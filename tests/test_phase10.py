@@ -49,11 +49,11 @@ def test_browser_extract_preserves_keys_bounds_and_source_hashes():
 
 def test_static_paths_and_no_local_paths_in_public_assets():
     app = ROOT / "dashboards/app"
-    assert "base:'/nyc-holidaypulse/'" in (app / "vite.config.ts").read_text()
+    assert "base:'/nyc-holiday-demand/'" in (app / "vite.config.ts").read_text()
     if not (app / "dist/index.html").exists():
         return
     html = (app / "dist/index.html").read_text()
-    assert '/nyc-holidaypulse/assets/' in html
+    assert '/nyc-holiday-demand/assets/' in html
     for path in (app / "dist").rglob("*"):
         if path.is_file() and path.suffix in (".html", ".json", ".css", ".js"):
             raw = path.read_text(encoding="utf-8").lower()
@@ -62,7 +62,7 @@ def test_static_paths_and_no_local_paths_in_public_assets():
 
 def test_publication_document_links_and_figures_exist():
     paths = [ROOT / "README.md", ROOT / "docs/PROJECT_ARCHITECTURE.md",
-             ROOT / "docs/PUBLICATION_READINESS.md", ROOT / "reports/NYC_HOLIDAYPULSE_CASE_STUDY.md",
+             ROOT / "docs/PUBLICATION_READINESS.md", ROOT / "reports/NYC_HOLIDAY_DEMAND_CASE_STUDY.md",
              ROOT / "reports/PORTFOLIO_SUMMARY.md"]
     for path in paths:
         body = path.read_text(encoding="utf-8")

@@ -16,7 +16,7 @@ from urllib3.util.retry import Retry
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/validation/phase11a_source_probe.json"
 S = requests.Session()
-S.headers.update({"User-Agent": "NYC-HolidayPulse/Phase11A source audit"})
+S.headers.update({"User-Agent": "NYC-Holiday-Demand/Phase11A source audit"})
 S.mount("https://", HTTPAdapter(max_retries=Retry(total=3, backoff_factor=1,
     status_forcelist=(429, 500, 502, 503, 504))))
 

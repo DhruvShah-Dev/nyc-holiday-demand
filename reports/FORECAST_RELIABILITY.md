@@ -1,4 +1,4 @@
-# NYC HolidayPulse — Phase 7 forecast reliability
+# NYC Holiday Demand — Phase 7 forecast reliability
 
 > Phase 8 availability correction: The Phase 7 source-label cutoff was valid under the stated assumptions, but 147 selected 2024 station residual predictions per calibration phase had model fit dates after their forecast issues. Use the corrected v2 policy and metrics described in [Phase 8](PHASE8_FORECAST_PLANNING.md) for reporting. The original values below are retained as the Phase 7 historical result.
 

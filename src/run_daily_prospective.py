@@ -100,7 +100,7 @@ def backup_issued(backup_root: Path, issuance_id: str):
 
 
 def alert(stage, error):
-    payload = json.dumps({"project": "NYC HolidayPulse", "stage": stage,
+    payload = json.dumps({"project": "NYC Holiday Demand", "stage": stage,
                           "error": str(error), "at_utc": pp.iso(pp.now())}).encode()
     audit = pp.BASE / "alerts" / (pp.now().strftime("%Y%m%dT%H%M%S%fZ") + ".json")
     pp.write_new(audit, json.loads(payload))

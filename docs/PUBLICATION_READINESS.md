@@ -5,7 +5,7 @@
 | Check | Result | Evidence |
 |---|---|---|
 | Accuracy and scope | Pass | [15-metric manifest](../reports/PORTFOLIO_METRICS.json) reconciles to reporting facts. The 6.36% eligible and 6.47% all-row station WAPE populations are distinct. |
-| Case study and visuals | Pass | [Case study](../reports/NYC_HOLIDAYPULSE_CASE_STUDY.md), five generated portfolio figures and ten dashboard screenshots. |
+| Case study and visuals | Pass | [Case study](../reports/NYC_HOLIDAY_DEMAND_CASE_STUDY.md), five generated portfolio figures and ten dashboard screenshots. |
 | Data provenance | Pass | [Source audit](DATA_SOURCE_AUDIT.md), [source manifest](../data/source_manifest.json) and [attribution](DATA_AND_ASSET_ATTRIBUTION.md) name TLC and MTA sources. The [OPEN-NY terms](https://data.ny.gov/dataset/OPEN-NY-Terms-Of-Use/77gx-ii52) permit reuse subject to their conditions. |
 | Code license | Pass | [MIT license](../LICENSE) for original project code; source datasets and third-party assets retain publisher terms. |
 | Git boundary | Pass | Explicit staging allowlist; raw trip files, generated Parquet, model binaries, caches, `node_modules`, `dist` and local credentials excluded by [.gitignore](../.gitignore). |

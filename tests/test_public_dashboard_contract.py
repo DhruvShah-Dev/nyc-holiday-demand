@@ -36,7 +36,7 @@ class PublicDashboardContract(unittest.TestCase):
     def test_pages_base_and_manual_dispatch(self):
         vite = (ROOT / 'dashboards/app/vite.config.ts').read_text(encoding='utf-8')
         pages = (ROOT / '.github/workflows/dashboard-pages.yml').read_text(encoding='utf-8')
-        self.assertIn("base:'/nyc-holidaypulse/'", vite)
+        self.assertIn("base:'/nyc-holiday-demand/'", vite)
         self.assertIn('workflow_dispatch:', pages)
         self.assertNotIn('  push:', pages)
 

@@ -1,10 +1,10 @@
 # Portfolio description drafts
 
-**One sentence:** NYC HolidayPulse turns official TLC and MTA records into leakage-aware historical holiday demand forecasts, corrected uncertainty estimates and an interactive planning dashboard.
+**One sentence:** NYC Holiday Demand turns official TLC and MTA records into leakage-aware historical holiday demand forecasts, corrected uncertainty estimates and an interactive planning dashboard.
 
-**50 words:** NYC HolidayPulse analyzes 2022–2025 NYC yellow-taxi airport trips and subway station entries across eight daily series. It compares seasonal baselines with advanced models under two simulated public-data availability protocols, evaluates seven-day historical forecasts and corrected prediction intervals, and presents verified holiday patterns and model limitations in a static dashboard.
+**50 words:** NYC Holiday Demand analyzes 2022–2025 NYC yellow-taxi airport trips and subway station entries across eight daily series. It compares seasonal baselines with advanced models under two simulated public-data availability protocols, evaluates seven-day historical forecasts and corrected prediction intervals, and presents verified holiday patterns and model limitations in a static dashboard.
 
-**100 words:** NYC HolidayPulse is an independent forecasting portfolio project built from official NYC TLC yellow-taxi trip records and MTA station ridership estimates. Four JFK/LaGuardia pickup and drop-off flows and four subway station complexes are modeled separately. The pipeline validates source coverage, builds issue-time-safe features, selects seasonal benchmarks and advanced models on 2024 validation, and evaluates previously inspected 2025 historical forecasts. A corrected residual policy provides 80% and 90% intervals. A static React dashboard makes protocol assumptions, eligibility exclusions, holiday windows and major misses visible. The work supports analytical scenario review; simulated source publication delays and absent live data prevent operational forecast claims.
+**100 words:** NYC Holiday Demand is an independent forecasting portfolio project built from official NYC TLC yellow-taxi trip records and MTA station ridership estimates. Four JFK/LaGuardia pickup and drop-off flows and four subway station complexes are modeled separately. The pipeline validates source coverage, builds issue-time-safe features, selects seasonal benchmarks and advanced models on 2024 validation, and evaluates previously inspected 2025 historical forecasts. A corrected residual policy provides 80% and 90% intervals. A static React dashboard makes protocol assumptions, eligibility exclusions, holiday windows and major misses visible. The work supports analytical scenario review; simulated source publication delays and absent live data prevent operational forecast claims.
 
 ## Technical highlights
 
@@ -24,4 +24,4 @@
 
 **Suggested GitHub description:** Historical NYC holiday transportation forecasts with availability-safe backtests, uncertainty analysis and a static dashboard.
 
-These descriptions are unpublished drafts. [Evidence manifest](PORTFOLIO_METRICS.json) · [case study](NYC_HOLIDAYPULSE_CASE_STUDY.md)
+These descriptions are unpublished drafts. [Evidence manifest](PORTFOLIO_METRICS.json) · [case study](NYC_HOLIDAY_DEMAND_CASE_STUDY.md)

@@ -49,7 +49,7 @@ ax.set(title='Selected benchmark: Protocol A vs B on matched 2025 forecasts',yla
 series.pivot(index='series_id',columns='protocol',values='wape').plot.bar(figsize=(10,4),title='Selected benchmark 2025 WAPE by series')
 plt.ylabel('WAPE');plt.show()"""
 ]
-nb=nbf.v4.new_notebook(cells=[nbf.v4.new_markdown_cell("# NYC HolidayPulse — Phase 5 baseline backtest\nAll plots use saved rolling-origin predictions. The selected benchmark was locked on 2024 validation before 2025 evaluation. WAPE pools absolute errors over actual demand.")]+[nbf.v4.new_code_cell(x) for x in code])
+nb=nbf.v4.new_notebook(cells=[nbf.v4.new_markdown_cell("# NYC Holiday Demand — Phase 5 baseline backtest\nAll plots use saved rolling-origin predictions. The selected benchmark was locked on 2024 validation before 2025 evaluation. WAPE pools absolute errors over actual demand.")]+[nbf.v4.new_code_cell(x) for x in code])
 nb.metadata["kernelspec"]={"display_name":"Python 3","language":"python","name":"python3"}
 NotebookClient(nb,timeout=180,kernel_name="python3",resources={"metadata":{"path":str(ROOT)}}).execute()
 nbf.write(nb,out)

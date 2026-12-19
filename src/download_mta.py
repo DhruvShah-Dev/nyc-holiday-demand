@@ -47,7 +47,7 @@ def query(month: str):
                     "rows": len(rows), "status": "verified", "retrieved_at_utc": None}
     for attempt in range(4):
         try:
-            response = requests.get(endpoint, params=params, timeout=75, headers={"User-Agent": "NYC-HolidayPulse/2.0"})
+            response = requests.get(endpoint, params=params, timeout=75, headers={"User-Agent": "NYC-Holiday-Demand/2.0"})
             response.raise_for_status()
             rows = response.json()
             if not isinstance(rows, list) or len(rows) >= 1000:

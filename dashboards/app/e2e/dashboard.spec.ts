@@ -25,7 +25,7 @@ test('verified prospective points and stale dates render on each viewport',async
 });
 
 test('2026 simulation, provenance, filters and initial transfer',async({page},info)=>{
- const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});const navigationStart=Date.now();await page.goto('');await page.getByRole('button',{name:'2026 Historical Simulation',exact:true}).click();await expect(page).toHaveTitle('NYC HolidayPulse');
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});const navigationStart=Date.now();await page.goto('');await page.getByRole('button',{name:'2026 Historical Simulation',exact:true}).click();await expect(page).toHaveTitle('NYC Holiday Demand');
  await expect(page.getByRole('heading',{name:'2026 Historical Simulation'})).toBeVisible();
  await expect(page.getByText('15.25%',{exact:true})).toBeVisible();
  await expect(page.getByText(/No validated 2026 prediction intervals/)).toBeVisible();
@@ -68,7 +68,7 @@ test('production refresh and assets under project base',async({page,request})=>{
  await page.goto('');await page.getByRole('button',{name:'2026 Historical Simulation',exact:true}).click();await expect(page.getByText('15.25%',{exact:true})).toBeVisible();
  await expect(page.getByText('31 scored dates')).toBeVisible();await page.reload();await page.getByRole('button',{name:'2026 Historical Simulation',exact:true}).click();await expect(page.getByText('15.25%',{exact:true})).toBeVisible();await expect(page.getByText('31 scored dates')).toBeVisible();
  const assets=await page.locator('script[src],link[rel="stylesheet"]').evaluateAll(nodes=>nodes.map(n=>(n as HTMLScriptElement|HTMLLinkElement).getAttribute('src')||(n as HTMLLinkElement).getAttribute('href')));
- expect(assets.every(path=>path?.startsWith('/nyc-holidaypulse/'))).toBe(true);
+ expect(assets.every(path=>path?.startsWith('/nyc-holiday-demand/'))).toBe(true);
  expect((await request.get('data/simulation_2026.json')).ok()).toBe(true);
  expect(failed).toEqual([]);
 });

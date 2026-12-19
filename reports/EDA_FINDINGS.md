@@ -1,4 +1,4 @@
-# NYC HolidayPulse — Phase 3 findings
+# NYC Holiday Demand — Phase 3 findings
 
 ## 1. Executive summary
 

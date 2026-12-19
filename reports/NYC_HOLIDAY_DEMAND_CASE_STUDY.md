@@ -1,10 +1,10 @@
-# NYC HolidayPulse: forecasting historical holiday transportation demand
+# NYC Holiday Demand: forecasting historical holiday transportation demand
 
 **Independent portfolio case study · 25 November 2026 · Evidence: 2022–2025**
 
 ## A. Executive summary
 
-NYC HolidayPulse tests whether public transportation data can support a seven-day planning view of four airport yellow-taxi trip flows and four subway station-entry series. It combines official TLC and MTA records, explicit source-availability scenarios, validation-locked baselines and advanced models, corrected empirical intervals, and a retrospective dashboard. On 2025 horizon-7, issue-feasible Protocol B forecasts, WAPE was **8.67% for airport trips** and **6.36% for station entries**. These are historical scores on distinct units, not a live service or guarantee. The station 90% interval covered **1,276 of 1,436** eligible observations (88.86%). [Metric definitions and calculations](PORTFOLIO_METRICS.json)
+NYC Holiday Demand tests whether public transportation data can support a seven-day planning view of four airport yellow-taxi trip flows and four subway station-entry series. It combines official TLC and MTA records, explicit source-availability scenarios, validation-locked baselines and advanced models, corrected empirical intervals, and a retrospective dashboard. On 2025 horizon-7, issue-feasible Protocol B forecasts, WAPE was **8.67% for airport trips** and **6.36% for station entries**. These are historical scores on distinct units, not a live service or guarantee. The station 90% interval covered **1,276 of 1,436** eligible observations (88.86%). [Metric definitions and calculations](PORTFOLIO_METRICS.json)
 
 ## B. Business context
 
