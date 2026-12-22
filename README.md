@@ -1,5 +1,7 @@
 # NYC Holiday Demand — Holiday Transportation Demand Forecasting & Intelligence
 
+> Part of the NYC mobility analytics hub: see [MTA TransitPulse](https://github.com/DhruvShah-Dev/mta-transitpulse) for the subway reliability core and the [holiday and reliability link](https://github.com/DhruvShah-Dev/mta-transitpulse/blob/main/docs/HOLIDAY_LINK.md).
+
 [![MIT License](https://img.shields.io/badge/code%20license-MIT-blue.svg)](LICENSE) [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](requirements.txt) [![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](dashboards/app/package.json) [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](dashboards/app/package.json)
 
 **How accurately can public data anticipate NYC holiday transportation demand?** NYC Holiday Demand tracks four airport yellow-taxi trip flows and four estimated subway station-entry series. It now displays one verified, manually issued seven-day point forecast alongside separate historical evaluations. The 2025 issue-feasible Protocol B horizon-7 WAPE was **8.67% for airport trips** and **6.36% for station entries**. The frozen 2026 historical simulation scored **18.82%** and **9.07%** under the same protocol. These are retrospective results for different source populations and demand units; they do not measure the accuracy of the newly issued forecast. Daily issuance is not automated.
